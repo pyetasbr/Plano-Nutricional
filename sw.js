@@ -1,5 +1,5 @@
 // Funciona offline: tenta a rede primeiro (para receber atualizações) e usa o cache sem internet.
-const CACHE = 'plano-v1';
+const CACHE = 'plano-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
