@@ -182,7 +182,7 @@ const FOODS = {
   peixe:{n:'Filé de peixe',d:'tilápia, cozida',g:'prot',k:128,p:26,c:0,f:2.7},
   ovo:{n:'Ovo inteiro',g:'prot',k:146,p:13.3,c:0.6,f:9.5,u:[50,'ovo','ovos']},
   clara:{n:'Clara de ovo',g:'prot',k:52,p:10.9,c:0.7,f:0.2,u:[33,'clara','claras']},
-  atum:{n:'Atum ao natural',d:'drenado',g:'prot',k:118,p:26,c:0,f:1,u:[120,'lata','latas']},
+  atum:{sec:'prot',n:'Atum ao natural',d:'drenado',g:'prot',k:118,p:26,c:0,f:1,u:[120,'lata','latas']},
   iogurte:{n:'Iogurte proteico',d:'confira o rótulo',g:'prot',k:65,p:9.4,c:5,f:0.6,u:[160,'pote','potes']},
   cottage:{n:'Queijo cottage',g:'prot',k:98,p:11.1,c:3.4,f:4.3},
   minas:{n:'Queijo minas frescal',g:'prot',k:264,p:17.4,c:3.2,f:20.2},
@@ -207,14 +207,16 @@ const FOODS = {
   torrada:{n:'Torrada integral',g:'carb',k:390,p:12,c:70,f:6,u:[7.5,'torrada','torradas']},
   wrap:{n:'Wrap integral',g:'carb',k:300,p:8.5,c:50,f:7,u:[40,'unidade','unidades']},
 
-  banana:{n:'Banana nanica',g:'fruta',k:92,p:1.4,c:23.8,f:0.1,u:[90,'banana','bananas']},
-  mamao:{n:'Mamão',g:'fruta',k:40,p:0.5,c:10.4,f:0.1},
+  banana:{sec:'fruta',n:'Banana nanica',g:'fruta',k:92,p:1.4,c:23.8,f:0.1,u:[90,'banana','bananas']},
+  mamao:{sec:'fruta',n:'Mamão',g:'fruta',k:40,p:0.5,c:10.4,f:0.1},
   maca:{n:'Maçã',g:'fruta',k:56,p:0.3,c:15.2,f:0,u:[130,'maçã','maçãs']},
   tangerina:{n:'Tangerina',g:'fruta',k:38,p:0.8,c:9.6,f:0.1,u:[130,'unidade','unidades']},
   laranja:{n:'Laranja',g:'fruta',k:37,p:1,c:8.9,f:0.1,u:[150,'unidade','unidades']},
   morango:{n:'Morango',g:'fruta',k:30,p:0.9,c:6.8,f:0.3},
   melao:{n:'Melão',g:'fruta',k:29,p:0.7,c:7.5,f:0},
   abacaxi:{n:'Abacaxi',g:'fruta',k:48,p:0.9,c:12.3,f:0.1},
+  pera:{n:'Pera',g:'fruta',k:53,p:0.6,c:14,f:0.1,u:[150,'pera','peras']},
+  ameixa:{n:'Ameixa',g:'fruta',k:53,p:0.8,c:13.9,f:0,u:[60,'ameixa','ameixas']},
 
   legumes:{n:'Legumes no vapor',d:'mix',g:'leg',k:35,p:1.8,c:7,f:0.2},
   brocolis:{n:'Brócolis',d:'cozido',g:'leg',k:25,p:2.1,c:4.4,f:0.5},
@@ -226,6 +228,9 @@ const FOODS = {
   requeijao:{n:'Requeijão light',g:'pasta',k:185,p:11,c:2.5,f:15},
   ricota:{n:'Ricota',g:'pasta',k:140,p:12.6,c:3.8,f:8.1},
   creatina:{n:'Creatina',g:'sup',k:0,p:0,c:0,f:0},
+  cacau:{n:'Cacau em pó 100%',g:'sup',k:228,p:19.6,c:21,f:13.7},
+  bolinho:{n:'Bolinho de micro-ondas',g:'carb',u:[190,'bolinho','bolinhos'],
+    recipe:[['ovo',50],['banana',90],['aveia',45],['cacau',5]]},
 };
 const GROUPS = {
   prot:{n:'Proteínas',base:'p'}, carb:{n:'Carboidratos',base:'c'}, fruta:{n:'Frutas',base:'c'},
@@ -235,19 +240,25 @@ const BASES = {p:'Proteína',c:'Carboidrato',k:'Calorias'};
 
 /* Plano (versão sem leite e sem proteína em pó). alts = trocas sugeridas no plano */
 const CROSS = [
-  {id:'m1',name:'Café da manhã',time:'08:00',items:[
-    {f:'aveia',q:45,tip:'Mingau com água ou misturada à banana'},
-    {f:'banana',q:90,alts:[{f:'mamao',q:200}]},
-    {f:'pao_int',q:50,alts:[{f:'pao_fr',q:50},{f:'tapioca',q:40},{f:'torrada',q:60},{f:'wrap',q:40}]},
-    {f:'frango',q:70},
-    {f:'ovo',q:50},
-    {f:'requeijao',q:20}]},
+  {id:'m1',name:'Café da manhã',time:'08:00',options:{
+    A:{label:'Tradicional',items:[
+      {f:'aveia',q:45,tip:'Mingau com água ou misturada à banana'},
+      {f:'banana',q:90,alts:[{f:'mamao',q:200},{f:'maca',q:140},{f:'pera',q:150},{f:'laranja',q:240},{f:'tangerina',q:220}]},
+      {f:'pao_int',q:50,alts:[{f:'pao_fr',q:50},{f:'tapioca',q:40},{f:'torrada',q:60},{f:'wrap',q:40}]},
+      {f:'frango',q:70},
+      {f:'ovo',q:50},
+      {f:'requeijao',q:20}]},
+    B:{label:'Bolinho',items:[
+      {f:'bolinho',q:190,tip:'1 ovo + 1 banana + 45 g de aveia (~4 colheres de sopa) + 1 colher de chá de cacau + fermento + água'},
+      {f:'pao_int',q:50,alts:[{f:'pao_fr',q:50},{f:'tapioca',q:40},{f:'torrada',q:60},{f:'wrap',q:40}]},
+      {f:'frango',q:70},
+      {f:'requeijao',q:20}]}}},
   {id:'m2',name:'Almoço',time:'12:30',salad:true,items:[
     {f:'arroz',q:100,alts:[{f:'batata_assada',q:120},{f:'batata',q:150},{f:'batata_doce',q:100},{f:'mandioca',q:100},{f:'macarrao_int',q:100}]},
     {f:'frango',q:200,alts:[{f:'carne',q:200},{f:'peixe',q:200}]},
     {f:'legumes',q:80}]},
   {id:'m3',name:'Lanche',time:'16:00',options:{
-    A:{label:'Frango',items:[{f:'frango',q:80},{f:'ovo',q:50},{f:'mamao',q:100,alts:[{f:'tangerina',q:130}]}]},
+    A:{label:'Frango',items:[{f:'frango',q:80},{f:'ovo',q:50},{f:'mamao',q:100,alts:[{f:'maca',q:70},{f:'banana',q:45},{f:'pera',q:75},{f:'tangerina',q:110}]}]},
     B:{label:'Atum',items:[{f:'atum',q:120},{f:'torrada',q:15}]},
     C:{label:'Iogurte',items:[{f:'iogurte',q:160,tip:'Pote individual, ~15 g de proteína'},{f:'frango',q:50}]}}},
   {id:'m4',name:'Jantar',time:'20:00',salad:true,items:[
@@ -276,20 +287,20 @@ const modeOf = m => m.id[0]==='h' ? 'hyrox' : 'cross';
 
 /* Compras: como converter o que se come (cozido) no que se compra */
 const BUY = {
-  frango:{n:'Peito de frango',factor:1.33,mode:'kg',note:'Peso cru (perde ~25% ao cozinhar). Congele em porções.'},
-  ovo:{n:'Ovos',mode:'count',unitG:50,unit:'ovos',dz:true},
+  frango:{sec:'prot',n:'Peito de frango',factor:1.33,mode:'kg',note:'Peso cru (perde ~25% ao cozinhar). Congele em porções.'},
+  ovo:{sec:'prot',n:'Ovos',mode:'count',unitG:50,unit:'ovos',dz:true},
   aveia:{n:'Farinha de aveia',mode:'g'},
-  banana:{n:'Banana nanica',mode:'count',unitG:90,unit:'bananas',perish:true},
+  banana:{sec:'fruta',n:'Banana nanica',mode:'count',unitG:90,unit:'bananas',perish:true},
   pao_int:{n:'Pão integral',mode:'pack',unitG:25,pack:20,packName:['pacote','pacotes'],packNote:'~20 fatias',note:'Dá para congelar fatiado.',perish:true},
   requeijao:{n:'Requeijão light',mode:'pack',unitG:1,pack:200,packName:['pote','potes'],packNote:'200 g'},
-  arroz:{n:'Arroz branco (cru)',factor:1/2.8,mode:'kg'},
-  batata:{n:'Batata inglesa',factor:1.1,mode:'kg'},
+  batata:{n:'Batata inglesa',factor:1.1,mode:'kg',note:'Com casca (~10% sai ao descascar). Cozida na água, pesa quase o mesmo que crua.'},
   legumes:{n:'Legumes para o vapor',mode:'kg',note:'Brócolis, cenoura, abobrinha, vagem. O mix congelado dura mais.'},
-  mamao:{n:'Mamão',factor:1.5,mode:'kg',perish:true},
-  atum:{n:'Atum ao natural',mode:'count',unitG:120,unit:'latas'},
+  mamao:{sec:'fruta',n:'Mamão',factor:1.5,mode:'kg',perish:true,note:'Inclui casca e sementes.'},
+  atum:{sec:'prot',n:'Atum ao natural',mode:'count',unitG:120,unit:'latas'},
   torrada:{n:'Torrada integral',mode:'count',unitG:7.5,unit:'torradas'},
-  iogurte:{n:'Iogurte proteico (pote individual)',mode:'count',unitG:160,unit:'potes',perish:true},
+  iogurte:{sec:'prot',n:'Iogurte proteico (pote individual)',mode:'count',unitG:160,unit:'potes',perish:true},
   creatina:{n:'Creatina',mode:'g'},
+  cacau:{n:'Cacau em pó 100%',mode:'g',note:'Para o bolinho.'},
 };
 const SALAD = [ // [id, nome, qtd por 7 dias, unidade sing., plural, passo, perecível]
   ['folhas','Folhas (alface, rúcula, agrião)',2,'maço','maços',1,true],
@@ -300,7 +311,11 @@ const SALAD = [ // [id, nome, qtd por 7 dias, unidade sing., plural, passo, pere
   ['cebola','Cebola roxa',3,'unidade','unidades',1,false],
   ['limao','Limão',6,'unidade','unidades',1,false],
 ];
-const PANTRY = ['Sal','Alho','Pimenta-do-reino','Orégano','Páprica','Cominho','Vinagre','Azeite','Mostarda'];
+const PANTRY = ['Arroz','Feijão','Sal','Alho','Pimenta-do-reino','Orégano','Páprica','Cominho','Vinagre','Azeite','Mostarda'];
+
+// alimentos compostos: macros calculados a partir da receita
+Object.values(FOODS).forEach(f=>{ if(!f.recipe) return; const tot=f.recipe.reduce((a,[,q])=>a+q,0);
+  ['k','p','c','f'].forEach(m=>f[m]=f.recipe.reduce((a,[id,q])=>a+FOODS[id][m]*q,0)/tot); });
 
 /* ===================== ESTADO ===================== */
 const KEY = 'plano.v1';
@@ -312,7 +327,7 @@ function normalize(){
   delete S.settings.cup;
   S.settings.times = S.settings.times || {};
   S.days = S.days || {};
-  S.shop = Object.assign({days:15, checked:{}, base:'hyrox'}, S.shop||{});
+  S.shop = Object.assign({days:15, checked:{}, base:'hyrox', margin:10}, S.shop||{});
   S.calc = Object.assign({mode:'troca', from:'frango', fq:100, fu:'g', to:'ovo', base:'p', goalN:30, goalBase:'p', goalFood:'ovo'}, S.calc||{});
   // remove dias com mais de 90 dias
   const lim = new Date(); lim.setDate(lim.getDate()-90); const limK = dkey(lim);
@@ -377,6 +392,7 @@ function mealItems(m,d){
 function migrate(d){
   d.chk = d.chk || {}; d.opt = d.opt || {}; d.swaps = d.swaps || {};
   if(d.snack){ if(!d.opt.m3) d.opt.m3 = d.snack; delete d.snack; }
+  [d.chk, d.swaps].forEach(o=>Object.keys(o).forEach(k=>{ const r=k.match(/^(m1|h1):(\d+)$/); if(r){ o[`${r[1]}:A${r[2]}`]=o[k]; delete o[k]; } }));
   if(d.done){ CROSS.forEach(m=>{ if(d.done[m.id]) mealItems(m,d).forEach(it=>d.chk[it.key]=true); }); delete d.done; }
   if(!d.mode) d.mode = Object.keys(d.chk).some(k=>k[0]==='m') ? 'cross' : S.settings.defaultMode;
   return d;
@@ -647,7 +663,7 @@ function updateCalc(){
 function dailyNeeds(base){
   const need = {};
   const modes = base==='mix' ? ['hyrox','cross'] : [base];
-  const addN = (f,q) => need[f] = (need[f]||0) + q/modes.length;
+  const addN = (f,q) => { const F=FOODS[f]; if(F&&F.recipe){ const t=F.recipe.reduce((a,[,x])=>a+x,0); F.recipe.forEach(([id,x])=>addN(id,q*x/t)); return; } need[f] = (need[f]||0) + q/modes.length; };
   modes.forEach(md=>{
     const pl = PLANS[md];
     pl.forEach(m=>{
@@ -663,7 +679,7 @@ function dailyNeeds(base){
 }
 function buyQty(spec,g){
   g = g*(spec.factor||1);
-  if(spec.mode==='kg') return g>=1000 ? `${fmt(Math.ceil(g/100)/10,1)} kg` : `${fmt(Math.ceil(g/50)*50)} g`;
+  if(spec.mode==='kg'){ const r=Math.ceil(g/50)*50; return r>=1000 ? `${fmt(Math.ceil(g/100)/10,1)} kg` : `${fmt(r)} g`; }
   if(spec.mode==='g') return g>=1000 ? `${fmt(Math.ceil(g/50)*50/1000,2)} kg` : `${fmt(Math.ceil(g/10)*10)} g`;
   if(spec.mode==='count'){ const n=Math.ceil(g/spec.unitG-0.05); return `${n} ${spec.unit}` + (spec.dz?` (${fmt(n/12,1)} dz)`:''); }
   if(spec.mode==='pack'){ const units=g/spec.unitG, p=Math.max(1,Math.ceil(units/spec.pack-0.05)); return `${p} ${p===1?spec.packName[0]:spec.packName[1]} (${spec.packNote})`; }
@@ -682,12 +698,19 @@ function renderCompras(){
     <div class="chips">${[7,15,30].map(n=>`<button class="${days===n?'on':''}" data-a="shopdays" data-v="${n}">${n} dias</button>`).join('')}</div>
     <label class="l">Calcular com base em</label>
     <div class="seg">${[['hyrox','Hyrox'],['cross','CrossFit'],['mix','Metade de cada']].map(([k,t])=>`<button class="${S.shop.base===k?'on':''}" data-a="shopbase" data-v="${k}">${t}</button>`).join('')}</div>
-    <div class="small" style="margin-top:10px">Refeições com opções (lanche e pré-treino) são divididas igualmente entre elas.</div></div>`;
+    <label class="l">Margem de segurança</label>
+    <div class="seg">${[0,10,15,20].map(v=>`<button class="${S.shop.margin===v?'on':''}" data-a="shopmargin" data-v="${v}">${v?'+'+v+'%':'Sem'}</button>`).join('')}</div>
+    <div class="small" style="margin-top:10px">As quantidades já consideram o que se perde no preparo (frango em peso cru, casca da batata e do mamão), mais a margem escolhida. Refeições com opções (lanche e pré-treino) são divididas igualmente entre elas.</div></div>`;
   if(days>7) h += `<div class="banner">Itens marcados como <b>perecíveis</b> duram menos. Compre para ~7 dias ou congele o que der.</div>`;
 
-  h += `<h2>Do plano</h2><div class="card shop"><ul class="items" style="margin:0">`;
-  Object.entries(need).forEach(([f,g])=>{ const s=BUY[f]; if(s) h += row('p_'+f, s.n, buyQty(s,g*days), s.note, s.perish); });
-  h += `</ul></div>`;
+  const mg = 1 + (S.shop.margin||0)/100;
+  const sec = (title,key,extra) => { const list = Object.entries(need).filter(([f])=>BUY[f] && (BUY[f].sec||'outros')===key);
+    if(!list.length) return '';
+    return `<h2>${title}</h2>${extra||''}<div class="card shop"><ul class="items" style="margin:0">` +
+      list.map(([f,g])=>{ const s=BUY[f]; return row('p_'+f, s.n, buyQty(s,g*days*(f==='creatina'?1:mg)), s.note, s.perish); }).join('') + `</ul></div>`; };
+  h += sec('Proteínas','prot');
+  h += sec('Outros do plano','outros');
+  h += sec('Frutas (se não pegar na firma)','fruta',`<div class="small" style="margin:0 4px 6px">Banana, maçã, pera, laranja e mexerica servem como troca. Use a aba Hoje (⇄) para ajustar a quantidade.</div>`);
 
   h += `<h2>Salada (sugestão, à vontade)</h2><div class="card shop"><ul class="items" style="margin:0">`;
   SALAD.forEach(([id,n,per7,u1,u2,step,perish])=>{
@@ -777,6 +800,7 @@ document.addEventListener('click', e=>{
     case 'exdel': d.extras.splice(+el.dataset.i,1); save(); render(); break;
     case 'defmode': S.settings.defaultMode = v; save(); render(); toast('Treino padrão salvo'); break;
     case 'shopbase': S.shop.base = v; save(); render(); break;
+    case 'shopmargin': S.shop.margin = parseInt(v); save(); render(); break;
     case 'water': addWater(parseInt(v)); break;
     case 'wundo': { const last = d.wlog.pop(); d.water = Math.max(0, d.water - (last||d.water)); save(); render(); break; }
     case 'wother': showSheet(`<div class="grab"></div><h3>Outra quantidade</h3>
