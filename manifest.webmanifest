@@ -1,0 +1,13 @@
+{
+  "name": "Plano Alimentar",
+  "short_name": "Plano",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f1",
+  "theme_color": "#2f8f5b",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
